@@ -58,9 +58,9 @@
 
 > ⚠️ Имя `intnet` должно быть одинаковым на обеих машинах — это виртуальный кабель между ними.
 
-**[настройки сети шлюза в VirtualBox](images/adaptersGW.png)**
+**![настройки сети шлюза в VirtualBox](images/adaptersGW.png)**
 
-**[настройки сети клиента в VirtualBox](images/adapterClient.png)**
+**![настройки сети клиента в VirtualBox](images/adapterClient.png)**
 
 ---
 
