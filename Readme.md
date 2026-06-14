@@ -83,7 +83,7 @@ sysctl net.inet.ip.forwarding=1
 ifconfig em1
 ```
 
-**[вывод ifconfig em1 с адресом 192.168.100.1](images/ifconfigEm1.png)**
+**![вывод ifconfig em1 с адресом 192.168.100.1](images/ifconfigEm1.png)**
 
 ### 1.2 Установка необходимых пакетов
 
@@ -100,7 +100,7 @@ echo 'if_wg_load="YES"' >> /boot/loader.conf
 kldstat | grep wg
 ```
 
-**[вывод kldstat с модулем if_wg](images/kldstat.png)**
+**![вывод kldstat с модулем if_wg](images/kldstat.png)**
 
 ---
 
@@ -128,7 +128,7 @@ echo "=== CLIENT PRIVATE ===" && cat client.key
 echo "=== CLIENT PUBLIC ===" && cat client.pub
 ```
 
-**[все четыре ключа на экране](images/serverPub.png)**
+**![все четыре ключа на экране](images/serverPub.png)**
 
 ### 2.2 Конфигурационный файл шлюза
 
@@ -154,7 +154,7 @@ service wireguard start
 wg show
 ```
 
-**[вывод wg show на шлюзе — interface wg0, listening port 51820](images/wgshowGW.png)**
+**![вывод wg show на шлюзе — interface wg0, listening port 51820](images/wgshowGW.png)**
 
 ---
 
@@ -207,7 +207,7 @@ sockstat -4 | grep unbound
 drill @127.0.0.1 google.com
 ```
 
-**[Unbound слушает на 127.0.0.1:53 && drill возвращает IP адреса google.com](images/sockstatGrep.png)**
+**![Unbound слушает на 127.0.0.1:53 && drill возвращает IP адреса google.com](images/sockstatGrep.png)**
 
 ---
 
@@ -289,9 +289,9 @@ pfctl -f /etc/pf.conf
 pfctl -s rules
 ```
 
-**[вывод pfctl -s rules](images/pfctlRules.png)**
+**![вывод pfctl -s rules](images/pfctlRules.png)**
 
-**[вывод pfctl -s nat — rdr и nat правила](images/pfctlNat.png)**
+**![вывод pfctl -s nat — rdr и nat правила](images/pfctlNat.png)**
 
 ---
 
@@ -313,7 +313,7 @@ echo "nameserver 192.168.100.1" > /etc/resolv.conf
 ping -c 3 192.168.100.1
 ```
 
-**[пинг до шлюза проходит](images/pingClientGw.png)**
+**![пинг до шлюза проходит](images/pingClientGw.png)**
 
 ### 5.2 Установка WireGuard на клиенте
 
@@ -351,7 +351,7 @@ service wireguard start
 wg show
 ```
 
-**[вывод wg show на клиенте — latest handshake показывает что туннель установлен](images/wgShowClient.png)**
+**![вывод wg show на клиенте — latest handshake показывает что туннель установлен](images/wgShowClient.png)**
 
 ---
 
@@ -367,7 +367,7 @@ wg show
 
 Наличие строчки `latest handshake: XX seconds ago` означает что туннель работает.
 
-**[wg show на клиенте с latest handshake](images/wgShowClient.png)**
+**![wg show на клиенте с latest handshake](images/wgShowClient.png)**
 
 На **шлюзе**:
 
@@ -375,7 +375,7 @@ wg show
 wg show
 ```
 
-**[wg show на шлюзе с активным пиром](images/wgshowGW.png)**
+**![wg show на шлюзе с активным пиром](images/wgshowGW.png)**
 
 ---
 
@@ -387,7 +387,7 @@ wg show
 ping -c 4 1.1.1.1
 ```
 
-**[пинги идут — 0% packet loss](images/ping1111Client.png)**
+**![пинги идут — 0% packet loss](images/ping1111Client.png)**
 
 ---
 
@@ -401,7 +401,7 @@ drill google.com
 
 В выводе находим строчку `SERVER:` — там должен быть адрес шлюза `10.10.0.1`. Это доказывает что DNS запрос обработал наш Unbound, а не внешний сервер.
 
-**[вывод drill с SERVER: 10.10.0.1](images/drillGoogle.png)**
+**![вывод drill с SERVER: 10.10.0.1](images/drillGoogle.png)**
 
 ---
 
@@ -425,7 +425,7 @@ drill @9.9.9.9 google.com
 
 Это доказывает что клиент не может обратиться к внешнему DNS напрямую — все запросы перехватываются.
 
-**[tcpdump на em0 молчит пока клиент делает DNS запросы](images/tcpdump.png)**
+**![tcpdump на em0 молчит пока клиент делает DNS запросы](images/tcpdump.png)**
 
 ---
 
@@ -446,7 +446,7 @@ drill youtube.com
 
 **Результат:** в tcpdump видны пакеты между шлюзом и Cloudflare по порту 853 — это зашифрованный DoT. Порт 53 при этом молчит.
 
-**[tcpdump показывает трафик на порт 853 к 1.1.1.1](images/anotherDrill.png)**
+**![tcpdump показывает трафик на порт 853 к 1.1.1.1](images/anotherDrill.png)**
 
 ## Вывод
 
